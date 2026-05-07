@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+{% block title %}Add Attendance{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Add Attendance Record</h1>
+  <p>Record or update attendance percentage for a student in a specific subject</p>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="dot green"></span> Attendance Entry Form</div>
+  
+  <form method="post" class="crud-form">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="student_id">Student *</label>
+        <select id="student_id" name="student_id" required>
+          <option value="">Select Student</option>
+          {% for s in students %}
+          <option value="{{ s[0] }}">{{ s[1] }} — {{ s[2] }} (Sem {{ s[3] }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="subject_id">Subject *</label>
+        <select id="subject_id" name="subject_id" required>
+          <option value="">Select Subject</option>
+          {% for sub in subjects %}
+          <option value="{{ sub[0] }}">{{ sub[1] }} ({{ sub[2] }} Credits)</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="attendance_percentage">
+          Attendance Percentage * 
+          <span style="color: var(--muted); font-weight: 400;">(0-100%)</span>
+        </label>
+        <input type="number" id="attendance_percentage" name="attendance_percentage" 
+               step="0.1" min="0" max="100" required placeholder="Enter attendance percentage">
+        
+        <!-- Attendance Slider -->
+        <div class="attendance-slider-container">
+          <input type="range" id="attendanceSlider" min="0" max="100" value="75" step="0.5"
+                 class="attendance-slider">
+          <div class="attendance-labels">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span style="color: var(--amber);">75%</span>
+            <span>100%</span>
+          </div>
+        </div>
+        
+        <!-- Visual Indicator -->
+        <div class="attendance-indicator" id="attendanceIndicator">
+          <div class="indicator-bar" id="indicatorBar"></div>
+          <span id="indicatorLabel">75%</span>
+        </div>
+        
+        <small id="warningMessage" style="display: none; color: #f59e0b; margin-top: 0.5rem;">
+          ⚠️ Attendance below 75% — Student may face debarment!
+        </small>
+      </div>
+    </div>
+    
+    <div class="attendance-presets">
+      <label style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; display: block;">
+        Quick Set:
+      </label>
+      <div class="preset-buttons">
+        <button type="button" class="btn btn-ghost preset-btn" data-value="100">100% — Full</button>
+        <button type="button" class="btn btn-ghost preset-btn" data-value="90">90% — Excellent</button>
+        <button type="button" class="btn btn-ghost preset-btn" data-value="75">75% — Minimum</button>
+        <button type="button" class="btn btn-ghost preset-btn" data-value="60">60% — Warning</button>
+        <button type="button" class="btn btn-ghost preset-btn" data-value="50">50% — Critical</button>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <span>💾</span> Save Attendance
+      </button>
+      <a href="/attendance" class="btn btn-ghost">View All Attendance</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+  <div class="card-title"><span class="dot amber"></span> Attendance Guidelines</div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+    <div style="padding: 1rem; background: rgba(16, 185, 129, 0.05); border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.2);">
+      <div style="font-weight: 700; color: #6ee7b7; margin-bottom: 0.3rem;">≥ 75% — Safe</div>
+      <div style="font-size: 0.82rem; color: var(--muted);">Meets minimum requirement for exam eligibility</div>
+    </div>
+    <div style="padding: 1rem; background: rgba(245, 158, 11, 0.05); border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.2);">
+      <div style="font-weight: 700; color: #fbbf24; margin-bottom: 0.3rem;">60-74% — Warning</div>
+      <div style="font-size: 0.82rem; color: var(--muted);">Attendance needs improvement, monitor closely</div>
+    </div>
+    <div style="padding: 1rem; background: rgba(239, 68, 68, 0.05); border-radius: 10px; border: 1px solid rgba(239, 68, 68, 0.2);">
+      <div style="font-weight: 700; color: #fca5a5; margin-bottom: 0.3rem;">< 60% — Critical</div>
+      <div style="font-size: 0.82rem; color: var(--muted);">High risk of debarment, immediate action required</div>
+    </div>
+  </div>
+</div>
+
+<style>
+.crud-form { padding: 0; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Attendance Slider */
+.attendance-slider-container {
+  margin-top: 1rem;
+  padding: 0.5rem 0;
+}
+.attendance-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, #ef4444, #f59e0b, #10b981);
+  border-radius: 5px;
+  outline: none;
+}
+.attendance-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--accent);
+}
+.attendance-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* Attendance Indicator */
+.attendance-indicator {
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.indicator-bar {
+  flex: 1;
+  height: 10px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 5px;
+  transition: all 0.3s;
+}
+#indicatorLabel {
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Preset Buttons */
+.attendance-presets {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.03);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.preset-btn {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+.preset-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.btn span {
+  margin-right: 0.3rem;
+}
+</style>
+
+<script>
+// Sync input, slider, and indicator
+var attendanceInput = document.getElementById('attendance_percentage');
+var attendanceSlider = document.getElementById('attendanceSlider');
+var indicatorBar = document.getElementById('indicatorBar');
+var indicatorLabel = document.getElementById('indicatorLabel');
+var warningMessage = document.getElementById('warningMessage');
+
+function updateAttendance(value) {
+    value = parseFloat(value);
+    attendanceInput.value = value;
+    attendanceSlider.value = value;
+    indicatorBar.style.width = value + '%';
+    indicatorLabel.textContent = value + '%';
+    
+    // Color coding for indicator
+    if (value >= 75) {
+        indicatorBar.style.background = 'linear-gradient(90deg, #10b981, #34d399)';
+        warningMessage.style.display = 'none';
+        attendanceInput.style.borderColor = 'var(--border)';
+    } else if (value >= 60) {
+        indicatorBar.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+        warningMessage.style.display = 'block';
+        warningMessage.style.color = '#f59e0b';
+        attendanceInput.style.borderColor = '#f59e0b';
+    } else {
+        indicatorBar.style.background = 'linear-gradient(90deg, #ef4444, #f87171)';
+        warningMessage.style.display = 'block';
+        warningMessage.style.color = '#ef4444';
+        attendanceInput.style.borderColor = '#ef4444';
+    }
+}
+
+// Input field change
+attendanceInput.addEventListener('input', function() {
+    updateAttendance(this.value);
+});
+
+// Slider change
+attendanceSlider.addEventListener('input', function() {
+    updateAttendance(this.value);
+});
+
+// Preset buttons
+document.querySelectorAll('.preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        updateAttendance(this.getAttribute('data-value'));
+    });
+});
+
+// Initial state
+updateAttendance(75);
+</script>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+﻿{% extends 'base.html' %}
+{% block title %}Add Marks{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Add Student Marks</h1><p>Record marks for a student's assessment</p></div>
+<div class="card"><div class="card-title"><span class="dot green"></span> Mark Entry Form</div>
+<form method="post" style="padding:0;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Student *</label><select name="student_id" required style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"><option value="">Select Student</option>{% for s in students %}<option value="{{ s[0] }}">{{ s[1] }} ({{ s[2] }})</option>{% endfor %}</select></div>
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Assessment *</label><select name="assessment_id" required style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"><option value="">Select Assessment</option>{% for a in assessments %}<option value="{{ a[0] }}">{{ a[4] }} - {{ a[1] }} (Max:{{ a[2] }})</option>{% endfor %}</select></div>
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Obtained Marks *</label><input type="number" name="obtained_marks" step="0.1" min="0" required placeholder="Enter marks" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"></div>
+</div>
+<div style="display:flex; gap:.8rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);"><button type="submit" class="btn btn-primary">💾 Save Marks</button><a href="/students" class="btn btn-ghost">Cancel</a></div>
+</form></div>
+{% endblock %}

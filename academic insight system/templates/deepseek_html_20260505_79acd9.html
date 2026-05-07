@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Add Subject{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Add New Subject</h1>
+  <p>Create a new subject in the academic system</p>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="dot green"></span> Subject Details</div>
+  
+  <form method="post" class="crud-form">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="subject_name">Subject Name *</label>
+        <input type="text" id="subject_name" name="subject_name" required 
+               placeholder="e.g., Database Management Systems" maxlength="100">
+      </div>
+      
+      <div class="form-group">
+        <label for="credits">Credits *</label>
+        <select id="credits" name="credits" required>
+          <option value="">Select Credits</option>
+          <option value="1">1 Credit</option>
+          <option value="2">2 Credits</option>
+          <option value="3">3 Credits</option>
+          <option value="4">4 Credits</option>
+          <option value="5">5 Credits</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <span>➕</span> Add Subject
+      </button>
+      <a href="/subjects" class="btn btn-ghost">View All Subjects</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+  <div class="card-title"><span class="dot cyan"></span> Existing Subjects</div>
+  <p style="color: var(--muted); margin-bottom: 1rem;">
+    Check existing subjects before adding a new one to avoid duplicates.
+  </p>
+  <a href="/subjects" class="btn btn-ghost">📚 Browse Subjects →</a>
+</div>
+
+<style>
+.crud-form { padding: 0; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.btn span {
+  margin-right: 0.3rem;
+}
+</style>
+
+{% endblock %}

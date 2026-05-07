@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Toppers{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Topper Analysis</h1>
+  <p>Top-performing students ranked by average score — filter by subject</p>
+</div>
+
+<form method="get" class="filter-bar">
+  <label>Subject</label>
+  <select name="subject">
+    <option value="">All Subjects (Overall)</option>
+    {% for sub in subjects %}
+    <option value="{{ sub }}" {% if sub == subject_filter %}selected{% endif %}>{{ sub }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary">Apply</button>
+  <a href="/topper" class="btn btn-ghost">Reset</a>
+</form>
+
+<div class="card">
+  <div class="card-title"><span class="dot amber"></span>
+    🏆 Top 10 Students {% if subject_filter %}— {{ subject_filter }}{% endif %}
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Name</th><th>Branch</th><th>Semester</th><th>Avg Score</th><th>Profile</th></tr>
+      </thead>
+      <tbody>
+        {% for t in data %}
+        <tr>
+          <td>
+            {% if loop.index == 1 %}<span class="rank gold">🥇</span>
+            {% elif loop.index == 2 %}<span class="rank silver">🥈</span>
+            {% elif loop.index == 3 %}<span class="rank bronze">🥉</span>
+            {% else %}<span class="rank">{{ loop.index }}</span>{% endif %}
+          </td>
+          <td style="font-weight:700;">{{ t[1] }}</td>
+          <td><span class="badge badge-cyan">{{ t[2] }}</span></td>
+          <td><span class="badge badge-blue">Sem {{ t[3] }}</span></td>
+          <td>
+            <div style="display:flex; align-items:center; gap:.6rem;">
+              <div class="progress-wrap">
+                <div class="progress-bar green" style="width:{{ t[4] }}%"></div>
+              </div>
+              <span style="font-weight:700; color:#6ee7b7;">{{ t[4] }}%</span>
+            </div>
+          </td>
+          <td><a href="/student/{{ t[0] }}" class="btn btn-ghost" style="padding:.3rem .7rem; font-size:.8rem;">View →</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6"><div class="empty"><div class="empty-icon">📊</div>No data found.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

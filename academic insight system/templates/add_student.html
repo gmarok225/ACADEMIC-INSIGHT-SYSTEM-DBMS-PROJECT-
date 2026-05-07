@@ -1,0 +1,15 @@
+﻿{% extends 'base.html' %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Add New Student</h1><p>Register a new student with subject enrollments</p></div>
+<div class="card"><div class="card-title"><span class="dot green"></span> Student Information</div>
+<form method="post" style="padding:0;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Full Name *</label><input type="text" name="name" required placeholder="Enter student name" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"></div>
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Branch *</label><select name="branch" required style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"><option value="">Select Branch</option><option>Computer Science</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Information Technology</option><option>Biotechnology</option></select></div>
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Semester *</label><select name="semester" required style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"><option value="">Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Contact Number</label><input type="text" name="contact_no" placeholder="10-digit number" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"></div>
+</div>
+<div style="display:flex; gap:.8rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);"><button type="submit" class="btn btn-primary">➕ Add Student</button><a href="/students" class="btn btn-ghost">Cancel</a></div>
+</form></div>
+{% endblock %}

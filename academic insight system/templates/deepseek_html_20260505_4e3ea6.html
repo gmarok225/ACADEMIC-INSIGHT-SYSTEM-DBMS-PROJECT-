@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Add New Student</h1>
+  <p>Register a new student in the system with subject enrollments</p>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="dot green"></span> Student Information</div>
+  
+  <form method="post" class="crud-form">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required placeholder="Enter student name" maxlength="100">
+      </div>
+      
+      <div class="form-group">
+        <label for="branch">Branch/Department *</label>
+        <select id="branch" name="branch" required>
+          <option value="">Select Branch</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Civil">Civil</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="Biotechnology">Biotechnology</option>
+          <option value="Electrical">Electrical</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="semester">Semester *</label>
+        <select id="semester" name="semester" required>
+          <option value="">Select Semester</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="contact_no">Contact Number</label>
+        <input type="text" id="contact_no" name="contact_no" placeholder="10-digit mobile number" maxlength="15">
+      </div>
+    </div>
+    
+    <div class="form-group" style="margin-top: 1.5rem;">
+      <label style="display: block; margin-bottom: 0.8rem; font-weight: 600; color: var(--text);">
+        Enroll in Subjects <span style="color: var(--muted); font-weight: 400;">(Select multiple)</span>
+      </label>
+      <div class="checkbox-grid">
+        {% for sub in subjects %}
+        <label class="checkbox-item">
+          <input type="checkbox" name="subjects" value="{{ sub[0] }}">
+          <span class="checkbox-label">
+            <strong>{{ sub[1] }}</strong>
+            <small>{{ sub[2] }} Credits</small>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <span>➕</span> Add Student
+      </button>
+      <a href="/students" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<style>
+.crud-form {
+  padding: 0;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.6rem;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  background: rgba(59, 130, 246, 0.03);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.checkbox-item:hover {
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.05);
+}
+.checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.checkbox-label {
+  display: flex;
+  flex-direction: column;
+}
+.checkbox-label strong {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.checkbox-label small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.btn span {
+  margin-right: 0.3rem;
+}
+</style>
+{% endblock %}

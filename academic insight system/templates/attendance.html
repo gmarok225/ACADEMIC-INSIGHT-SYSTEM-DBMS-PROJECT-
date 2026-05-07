@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Attendance Report</h1>
+  <p>Subject-wise attendance tracking with low-attendance alerts</p>
+</div>
+
+{% if alerts %}
+<div class="alert alert-amber">
+  <span class="alert-icon">⚠️</span>
+  <div>
+    <strong>{{ alerts|length }} record(s)</strong> with attendance below 75% (minimum requirement).
+    Students risk debarment from exams.
+  </div>
+</div>
+{% endif %}
+
+<form method="get" class="filter-bar">
+  <label>Filter by Subject</label>
+  <select name="subject">
+    <option value="">All Subjects</option>
+    {% for sub in subjects %}
+    <option value="{{ sub }}" {% if sub == subject_filter %}selected{% endif %}>{{ sub }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary">Filter</button>
+  <a href="/attendance" class="btn btn-ghost">Reset</a>
+</form>
+
+<div class="card">
+  <div class="card-title"><span class="dot green"></span> Attendance Records — {{ data|length }} entries</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Subject</th><th>Attendance %</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for a in data %}
+        <tr>
+          <td style="font-weight:600;">{{ a[0] }}</td>
+          <td>{{ a[1] }}</td>
+          <td>
+            <div style="display:flex; align-items:center; gap:.6rem;">
+              <div class="progress-wrap">
+                <div class="progress-bar {% if a[2] >= 75 %}green{% elif a[2] >= 60 %}amber{% else %}red{% endif %}"
+                     style="width:{{ a[2] }}%"></div>
+              </div>
+              <span style="font-weight:700;">{{ "%.1f"|format(a[2]) }}%</span>
+            </div>
+          </td>
+          <td>
+            {% if a[2] >= 75 %}<span class="badge badge-green">✓ Safe</span>
+            {% elif a[2] >= 60 %}<span class="badge badge-amber">⚠ Low</span>
+            {% else %}<span class="badge badge-red">✗ Critical</span>{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4"><div class="empty">No records found.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if alerts %}
+<div class="card">
+  <div class="card-title"><span class="dot red"></span> ⚠️ Below 75% — Debarment Risk</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Subject</th><th>Attendance %</th><th>Shortfall</th></tr></thead>
+      <tbody>
+        {% for a in alerts %}
+        <tr>
+          <td style="color:#fca5a5; font-weight:700;">{{ a[0] }}</td>
+          <td>{{ a[1] }}</td>
+          <td style="color:#fca5a5; font-weight:700;">{{ "%.1f"|format(a[2]) }}%</td>
+          <td><span class="badge badge-red">{{ "%.1f"|format(75 - a[2]) }}% short</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

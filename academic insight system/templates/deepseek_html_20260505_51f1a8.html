@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}Add Assessment{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Add New Assessment</h1>
+  <p>Create a new assessment for a subject (Quiz, Mid-Term, End-Term, etc.)</p>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="dot green"></span> Assessment Details</div>
+  
+  <form method="post" class="crud-form">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="subject_id">Subject *</label>
+        <select id="subject_id" name="subject_id" required>
+          <option value="">Select Subject</option>
+          {% for sub in subjects %}
+          <option value="{{ sub[0] }}">{{ sub[1] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="assessment_type">Assessment Type *</label>
+        <select id="assessment_type" name="assessment_type" required>
+          <option value="">Select Type</option>
+          {% for type in assessment_types %}
+          <option value="{{ type }}">{{ type }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="max_marks">Maximum Marks *</label>
+        <input type="number" id="max_marks" name="max_marks" step="0.5" min="1" max="200" 
+               required placeholder="e.g., 100">
+      </div>
+      
+      <div class="form-group">
+        <label for="assessment_date">Assessment Date *</label>
+        <input type="date" id="assessment_date" name="assessment_date" required>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <span>➕</span> Add Assessment
+      </button>
+      <a href="/subjects" class="btn btn-ghost">View Subjects</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+  <div class="card-title"><span class="dot cyan"></span> Assessment Types Guide</div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem;">
+    <div style="padding: 0.8rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);">
+      <span class="badge badge-amber" style="margin-bottom: 0.3rem;">Quiz</span>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;">Short tests, typically 15-30 mins</div>
+    </div>
+    <div style="padding: 0.8rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);">
+      <span class="badge badge-cyan" style="margin-bottom: 0.3rem;">Mid-Term</span>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;">Mid-semester examination</div>
+    </div>
+    <div style="padding: 0.8rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);">
+      <span class="badge badge-blue" style="margin-bottom: 0.3rem;">End-Term</span>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;">Final semester examination</div>
+    </div>
+    <div style="padding: 0.8rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);">
+      <span class="badge badge-green" style="margin-bottom: 0.3rem;">Assignment</span>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;">Take-home or class assignments</div>
+    </div>
+    <div style="padding: 0.8rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);">
+      <span class="badge badge-red" style="margin-bottom: 0.3rem;">Lab</span>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;">Practical laboratory assessment</div>
+    </div>
+  </div>
+</div>
+
+<style>
+.crud-form { padding: 0; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.btn span {
+  margin-right: 0.3rem;
+}
+</style>
+
+<script>
+// Set default date to today
+document.getElementById('assessment_date').valueAsDate = new Date();
+</script>
+
+{% endblock %}

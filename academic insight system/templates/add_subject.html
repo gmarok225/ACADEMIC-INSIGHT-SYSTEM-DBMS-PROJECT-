@@ -1,0 +1,13 @@
+﻿{% extends 'base.html' %}
+{% block title %}Add Subject{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Add New Subject</h1><p>Create a new subject in the system</p></div>
+<div class="card"><div class="card-title"><span class="dot green"></span> Subject Details</div>
+<form method="post" style="padding:0;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Subject Name *</label><input type="text" name="subject_name" required placeholder="e.g. Database Management" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"></div>
+<div style="display:flex; flex-direction:column;"><label style="font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:.4rem;">Credits *</label><select name="credits" required style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:.65rem .9rem; border-radius:10px; font-family:inherit; font-size:.9rem;"><option value="">Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+</div>
+<div style="display:flex; gap:.8rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);"><button type="submit" class="btn btn-primary">➕ Add Subject</button><a href="/subjects" class="btn btn-ghost">Cancel</a></div>
+</form></div>
+{% endblock %}
